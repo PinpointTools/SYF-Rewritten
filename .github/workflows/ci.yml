@@ -43,13 +43,12 @@ jobs:
         continue-on-error: true
         if: matrix.platform == 'ubuntu-latest'
         run: cargo packager --release --target x86_64-unknown-linux-gnu --formats all
-      
+
       - name: Fix cached AppRun permissions
         if: matrix.platform == 'ubuntu-latest'
         run: chmod a+x ~/.cache/.cargo-packager/AppImage/AppRun-x86_64
-      
+
       - name: Package
-        if: matrix.platform == 'ubuntu-latest'
         run: cargo packager --release --target x86_64-unknown-linux-gnu --formats all
 
       - name: Upload artifacts
