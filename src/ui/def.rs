@@ -54,6 +54,9 @@ impl App for SendYourFiles {
         // Check if the background upload sent us a result.
         if let Some(rx) = &self.upload_rx {
             if let Ok(message) = rx.try_recv() {
+                if !message.starts_with("Error: ") {
+                    v.copy_text(&message);
+                }
                 self.status = message;
                 self.upload_rx = None;
             }
@@ -69,7 +72,10 @@ impl App for SendYourFiles {
                         v.show_file_dialog("file_path_to_upload", FileDialog::open_file());
                     }
 
-                    if v.button("Upload File").clicked() {
+                    if v.button("Upload File")
+                        .disabled(self.upload_file_path.is_none())
+                        .clicked()
+                    {
                         v.open_dialog("upload_to_provider");
                     }
                 });
