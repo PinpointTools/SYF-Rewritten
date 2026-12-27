@@ -9,7 +9,7 @@ fn main() -> Result<(), cpui::Error> {
     let _guard = rt.enter();
 
     cpui::run(
-        Options::new("SendYourFiles").size(360, 250),
+        Options::new("SendYourFiles").size(360, 250).min_size(360, 250),
         SendYourFiles::default(),
     )
 }
