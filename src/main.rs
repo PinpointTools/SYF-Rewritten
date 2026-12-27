@@ -1,8 +1,15 @@
 mod ui;
+mod upload;
 
-use cpui::{Options};
-use crate::ui::def::{SendYourFiles};
+use crate::ui::def::SendYourFiles;
+use cpui::Options;
 
 fn main() -> Result<(), cpui::Error> {
-    cpui::run(Options::new("SendYourFiles").size(360, 250), SendYourFiles::default())
+    let rt = tokio::runtime::Runtime::new().expect("failed to create tokio runtime");
+    let _guard = rt.enter();
+
+    cpui::run(
+        Options::new("SendYourFiles").size(360, 250),
+        SendYourFiles::default(),
+    )
 }

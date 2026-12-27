@@ -1,31 +1,23 @@
-use cpui::{Ui};
 use crate::ui::def::SendYourFiles;
+use cpui::Ui;
 
 pub fn litterbox_duration_dialog(v: &mut Ui<'_>, settings: &mut SendYourFiles) -> Option<()> {
-    let ui = v.dialog("litterbox_duration").children(|v| {
+    v.dialog("litterbox_duration").children(|v| {
         v.column().gap(8).center().fill().children(|v| {
-            v.heading("Upload to...");
+            v.heading("Expires after...");
 
-            if v.button("1 Hour").clicked() {
-                settings.upload_litterbox_expire = "1h".to_string();
-                v.close_dialog("litterbox_duration");
-            }
-
-            if v.button("12 Hours").clicked() {
-                settings.upload_litterbox_expire = "12h".to_string();
-                v.close_dialog("litterbox_duration");
-            }
-
-            if v.button("24h").clicked() {
-                settings.upload_litterbox_expire = "24h".to_string();
-                v.close_dialog("litterbox_duration");
-            }
-
-            if v.button("72h").clicked() {
-                settings.upload_litterbox_expire = "72h".to_string();
-                v.close_dialog("litterbox_duration");
+            for (label, value) in [
+                ("1 Hour", "1h"),
+                ("12 Hours", "12h"),
+                ("24h", "24h"),
+                ("72h", "72h"),
+            ] {
+                if v.button(label).clicked() {
+                    settings.upload_litterbox_expire = value.to_string();
+                    v.close_dialog("litterbox_duration");
+                    settings.start_upload(v.waker());
+                }
             }
         })
-    });
-    ui
+    })
 }
