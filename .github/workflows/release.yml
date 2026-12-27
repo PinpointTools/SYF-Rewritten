@@ -48,14 +48,14 @@ jobs:
       - name: Package (populate AppImage cache)
         continue-on-error: true
         if: matrix.platform == 'ubuntu-latest'
-        run: cargo packager --release --target x86_64-unknown-linux-gnu --formats all
+        run: cargo packager --release --target ${{ matrix.target }} --formats all
 
       - name: Fix cached AppRun permissions
         if: matrix.platform == 'ubuntu-latest'
         run: chmod a+x ~/.cache/.cargo-packager/AppImage/AppRun-x86_64
 
       - name: Package
-        run: cargo packager --release --target x86_64-unknown-linux-gnu --formats all
+        run: cargo packager --release --target ${{ matrix.target }} --formats all
 
       - name: Upload artifacts
         uses: actions/upload-artifact@v7
