@@ -39,6 +39,10 @@ jobs:
       - name: Build Rust
         run: cargo build --release --target ${{matrix.target}}
 
+      - name: Fix AppImage AppRun permissions
+        if: matrix.platform == 'ubuntu-latest'
+        run: chmod a+x ~/.cache/.cargo-packager/AppImage/AppRun-x86_64
+
       - name: Package 
         run: cargo packager --release --target ${{matrix.target}} --formats all
 
